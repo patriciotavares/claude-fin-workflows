@@ -1,0 +1,28 @@
+# Validação e testes do claude-fin-workflows
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validar:
+    name: Validar repositório e testes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar o repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tornar o hook executável
+        run: chmod +x .claude/hooks/verificar-segredos.sh .claude/hooks/verificar_segredos.py scripts/validar_repo.py
+
+      - name: Validar integridade do repositório
+        run: python3 scripts/validar_repo.py
+
+      - name: Executar testes
+        run: python3 -m unittest discover -s tests -v

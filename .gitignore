@@ -1,0 +1,21 @@
+# Segredos e ambiente local
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.modelo
+
+# Configuração local do Claude Code
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Sistema
+.DS_Store
+Thumbs.db
