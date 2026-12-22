@@ -1,0 +1,89 @@
+{
+  "descricao": "Recorte educacional de séries públicas do SGS/BCB para o exemplo de /analisar-macro.",
+  "fonte": "Banco Central do Brasil — Sistema Gerenciador de Séries Temporais (SGS)",
+  "url_base": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados",
+  "data_extracao": "2026-12-22",
+  "observacao": "Valores reproduzidos de séries públicas. Não há dado interno de instituição financeira.",
+  "meta_inflacao": {
+    "indice": "IPCA",
+    "meta_percentual": 3.0,
+    "intervalo_inferior": 1.5,
+    "intervalo_superior": 4.5,
+    "sistematica": "meta contínua em 12 meses, vigente desde janeiro de 2025",
+    "norma": "Resolução CMN nº 5.141, de 26 de junho de 2024"
+  },
+  "series": {
+    "432": {
+      "nome": "Taxa de juros - Meta Selic definida pelo Copom",
+      "unidade": "% a.a.",
+      "periodicidade": "diária",
+      "observacoes_chave": [
+        {"data": "02/01/2026", "valor": 15.00},
+        {"data": "19/03/2026", "valor": 14.75},
+        {"data": "30/04/2026", "valor": 14.50},
+        {"data": "18/06/2026", "valor": 14.25},
+        {"data": "06/08/2026", "valor": 14.00},
+        {"data": "17/09/2026", "valor": 13.75},
+        {"data": "22/12/2026", "valor": 13.75}
+      ]
+    },
+    "433": {
+      "nome": "IPCA - variação mensal",
+      "unidade": "% a.m.",
+      "periodicidade": "mensal",
+      "observacoes": [
+        {"data": "01/01/2026", "valor": 0.33},
+        {"data": "01/02/2026", "valor": 0.70},
+        {"data": "01/03/2026", "valor": 0.88},
+        {"data": "01/04/2026", "valor": 0.67},
+        {"data": "01/05/2026", "valor": 0.58},
+        {"data": "01/06/2026", "valor": 0.16},
+        {"data": "01/07/2026", "valor": 0.07},
+        {"data": "01/08/2026", "valor": -0.32},
+        {"data": "01/09/2026", "valor": 0.82},
+        {"data": "01/10/2026", "valor": 0.14},
+        {"data": "01/11/2026", "valor": 0.36}
+      ]
+    },
+    "13522": {
+      "nome": "IPCA - variação acumulada em 12 meses",
+      "unidade": "% a.a.",
+      "periodicidade": "mensal",
+      "observacoes": [
+        {"data": "01/12/2025", "valor": 4.26},
+        {"data": "01/01/2026", "valor": 4.44},
+        {"data": "01/02/2026", "valor": 3.81},
+        {"data": "01/03/2026", "valor": 4.14},
+        {"data": "01/04/2026", "valor": 4.39},
+        {"data": "01/05/2026", "valor": 4.72},
+        {"data": "01/06/2026", "valor": 4.64},
+        {"data": "01/07/2026", "valor": 4.44},
+        {"data": "01/08/2026", "valor": 4.22},
+        {"data": "01/09/2026", "valor": 4.58},
+        {"data": "01/10/2026", "valor": 4.63},
+        {"data": "01/11/2026", "valor": 4.82}
+      ]
+    },
+    "1": {
+      "nome": "Taxa de câmbio - Livre - Dólar americano (venda)",
+      "unidade": "BRL por USD",
+      "periodicidade": "diária",
+      "observacoes_dezembro_2026": [
+        {"data": "01/12/2026", "valor": 5.5686},
+        {"data": "08/12/2026", "valor": 5.7726},
+        {"data": "15/12/2026", "valor": 5.7868},
+        {"data": "22/12/2026", "valor": 5.6635}
+      ]
+    },
+    "4390": {
+      "nome": "Taxa Selic acumulada no mês",
+      "unidade": "% a.m.",
+      "periodicidade": "mensal",
+      "observacoes_recentes": [
+        {"data": "01/10/2026", "valor": 1.07},
+        {"data": "01/11/2026", "valor": 0.97},
+        {"data": "01/12/2026", "valor": 0.82}
+      ]
+    }
+  }
+}
