@@ -114,7 +114,7 @@ Exemplos de invocação:
 
 ## Hook de segurança
 
-O script `verificar_segredos.py`, chamado por `verificar-segredos.sh`, inspeciona prompts e ferramentas `Bash`, `Read`, `Write` e `Edit`. Ele bloqueia:
+O script `verificar_segredos.py`, chamado por `verificar-segredos.sh`, inspeciona prompts e ferramentas `Bash`, `PowerShell`, `Read`, `Write` e `Edit`. Ele bloqueia:
 
 - chave privada EVM (`0x` + 64 hexadecimais, ou valor rotulado);
 - frase-semente BIP39 de 12 a 24 palavras;

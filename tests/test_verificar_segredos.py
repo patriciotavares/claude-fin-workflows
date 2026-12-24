@@ -191,5 +191,59 @@ class TestesEventoHook(unittest.TestCase):
         self.assertEqual(proc.returncode, 0)
 
 
+class TestesPowerShell(unittest.TestCase):
+    @staticmethod
+    def _analisar(comando: str) -> list[vs.Achado]:
+        return vs.analisar_evento(
+            {
+                "hook_event_name": "PreToolUse",
+                "tool_name": "PowerShell",
+                "tool_input": {"command": comando},
+            }
+        )
+
+    def test_matcher_cobre_ferramentas_esperadas(self) -> None:
+        esperadas = {"Bash", "PowerShell", "Read", "Write", "Edit"}
+        for nome in ("settings.json", "settings.example.json"):
+            with self.subTest(arquivo=nome):
+                dados = json.loads((RAIZ / ".claude" / nome).read_text(encoding="utf-8"))
+                matcher = dados["hooks"]["PreToolUse"][0]["matcher"]
+                self.assertTrue(esperadas.issubset(matcher.split("|")), matcher)
+
+    def test_bloqueia_leitura_de_env(self) -> None:
+        for comando in (
+            "Get-Content .env",
+            "get-content -Path '.\\.env' -Raw",
+            "gc .env",
+            "$x = (gc .env.local)",
+            "Select-String -Pattern TOKEN -Path .env",
+        ):
+            with self.subTest(comando=comando):
+                achados = self._analisar(comando)
+                self.assertTrue(any(a.categoria == "arquivo_env" for a in achados))
+
+    def test_bloqueia_escrita_em_env(self) -> None:
+        for comando in (
+            "Set-Content .env 'A=1'",
+            "'A=1' | Set-Content -Path .env",
+            "'A=1' | Out-File .env -Encoding utf8",
+            "Add-Content .env 'A=1'",
+            "Copy-Item .env copia.txt",
+        ):
+            with self.subTest(comando=comando):
+                achados = self._analisar(comando)
+                self.assertTrue(any(a.categoria == "arquivo_env" for a in achados))
+
+    def test_permite_comandos_sem_env_sensivel(self) -> None:
+        for comando in (
+            "Get-Content README.md",
+            "gc .env.example",
+            "Set-Content notas.txt 'Selic'",
+            "Get-ChildItem env:PATH",
+        ):
+            with self.subTest(comando=comando):
+                self.assertEqual(self._analisar(comando), [])
+
+
 if __name__ == "__main__":
     unittest.main()
