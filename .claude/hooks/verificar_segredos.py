@@ -83,11 +83,13 @@ PADROES_API_KEY = (
 PADRAO_CPF = re.compile(r"\b(\d{3}\.?\d{3}\.?\d{3}-?\d{2})\b")
 PADRAO_CNPJ = re.compile(r"\b(\d{2}\.?\d{3}\.?\d{3}/?\d{4}-?\d{2})\b")
 PADRAO_ENV_COMANDO = re.compile(
-    r"(?i)\b(?:cat|less|more|head|tail|nl|bat|type|Get-Content)\b"
+    r"(?i)\b(?:cat|less|more|head|tail|nl|bat|type|Get-Content|gc|Select-String|sls)\b"
     r"[^\n]*?(?<![A-Za-z0-9_])(\.env(?:\.[A-Za-z0-9_-]+)?)\b"
 )
 PADRAO_ENV_REDIRECT = re.compile(
-    r"(?i)(?:^|[\s;|&])(?:echo|printf|tee|cp|mv|install)\b[^\n]*\.env(?:\.[A-Za-z0-9_-]+)?\b"
+    r"(?i)(?:^|[\s;|&({])(?:echo|printf|tee|cp|mv|install|"
+    r"Set-Content|sc|Add-Content|ac|Out-File|Tee-Object|New-Item|ni|"
+    r"Copy-Item|copy|cpi|Move-Item|move|mi)\b[^\n]*\.env(?:\.[A-Za-z0-9_-]+)?\b"
 )
 
 CAMINHO_LISTA_BIP39 = Path(__file__).resolve().parent / "bip39_english.txt"

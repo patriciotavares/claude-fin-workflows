@@ -12,9 +12,20 @@ if [[ ! -f "${SCRIPT_PYTHON}" ]]; then
   exit 1
 fi
 
-if ! command -v python3 >/dev/null 2>&1; then
-  echo "python3 é necessário para executar o hook verificar_segredos." >&2
+# No Windows, python3 pode ser só o atalho da Microsoft Store: existe no PATH,
+# mas não executa. Por isso cada candidato é testado antes do uso.
+PYTHON=""
+for candidato in python3 python; do
+  if "${candidato}" -c 'import sys; sys.exit(sys.version_info < (3, 10))' </dev/null >/dev/null 2>&1; then
+    PYTHON="${candidato}"
+    break
+  fi
+done
+
+if [[ -z "${PYTHON}" ]]; then
+  echo "Python 3.10 ou superior é necessário para executar o hook verificar_segredos." >&2
   exit 1
 fi
 
-exec python3 "${SCRIPT_PYTHON}" --hook
+export PYTHONUTF8=1
+exec "${PYTHON}" "${SCRIPT_PYTHON}" --hook

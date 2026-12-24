@@ -6,7 +6,14 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ## [Não publicado]
 
-- Nenhuma mudança além da v0.1.
+### Segurança
+
+- O hook `verificar_segredos` passa a inspecionar também a ferramenta `PowerShell`.
+- Bloqueio de leitura e escrita de `.env` por cmdlets e aliases do PowerShell, como `gc`, `Select-String`, `Set-Content`, `Out-File` e `Copy-Item`.
+
+### Corrigido
+
+- No Windows, o hook deixava de funcionar quando `python3` era apenas o atalho da Microsoft Store. O wrapper agora testa `python3` e `python` e usa o primeiro que executa Python 3.10 ou superior, com entrada e saída em UTF-8.
 
 ## [0.1.0] - 2026-12-22
 
